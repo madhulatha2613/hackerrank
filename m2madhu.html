@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Code Learning Assistant</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 20px; }
+    h1 { text-align: center; }
+    .card { background: #f9f9f9; padding: 15px; border-radius: 10px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    select, textarea, input { width: 100%; padding: 8px; margin: 8px 0; border-radius: 6px; border: 1px solid #ccc; }
+    pre { background: #272822; color: #f8f8f2; padding: 12px; border-radius: 6px; overflow-x: auto; }
+    button { padding: 10px 15px; background: #2563eb; color: white; border: none; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    .answer { margin-top: 10px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>👩‍💻 Code Learning Assistant</h1>
+
+  <div class="card">
+    <h2>Select Language</h2>
+    <select id="langSelect">
+      <option value="python">Python</option>
+      <option value="c">C</option>
+      <option value="java">Java</option>
+    </select>
+    <button onclick="showExample()">Show Example</button>
+  </div>
+
+  <div class="card" id="exampleBox" style="display:none;">
+    <h2>Code Example</h2>
+    <pre id="codeExample"></pre>
+    <p id="explanation"></p>
+  </div>
+
+  <div class="card">
+    <h2>Quick Quiz</h2>
+    <p>What is the output of <code>print(2+3)</code> in Python?</p>
+    <input id="quizAnswer" placeholder="Type your answer here">
+    <button onclick="checkQuiz()">Check Answer</button>
+    <div class="answer" id="quizFeedback"></div>
+  </div>
+
+<script>
+// Small code snippets with explanations
+const examples = {
+  python: {
+    code: # Python Example: Hello World\nprint("Hello, World!"),
+    explanation: "In Python, 'print()' displays text. This code prints: Hello, World!"
+  },
+  c: {
+    code: // C Example: Hello World\n#include <stdio.h>\nint main() {\n  printf("Hello, World!\\n");\n  return 0;\n},
+    explanation: "In C, we use printf() from stdio.h to display text."
+  },
+  java: {
+    code: // Java Example: Hello World\nclass Main {\n  public static void main(String[] args) {\n    System.out.println("Hello, World!");\n  }\n},
+    explanation: "In Java, System.out.println() prints text to the console."
+  }
+};
+
+function showExample() {
+  const lang = document.getElementById("langSelect").value;
+  document.getE
